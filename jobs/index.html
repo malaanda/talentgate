@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="Current roles across regional and metropolitan Australia. Genuine jobs, honest terms, long-term support.">
 <meta name="twitter:image" content="https://talentgate.com.au/og-image.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23143027'/%3E%3Cg stroke='%23E7C97A' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='12' y1='19' x2='52' y2='19'/%3E%3Cline x1='15' y1='27' x2='49' y2='27'/%3E%3Cline x1='21' y1='21' x2='21' y2='48'/%3E%3Cline x1='43' y1='21' x2='43' y2='48'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="canonical" href="https://talentgate.com.au/jobs">
+<link rel="canonical" href="https://talentgate.com.au/jobs/">
 <meta name="robots" content="index,follow,noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,6 +95,7 @@
   .overlay{ display:none; position:fixed; inset:0; background:rgba(15,36,28,.62); z-index:60; padding:20px; overflow:auto; }
   .modal{ background:var(--ivory); max-width:640px; margin:24px auto; border-radius:16px; border:1px solid var(--line); padding:0; overflow:hidden; }
   .modal .mh{ background:var(--green); color:var(--ivory); padding:20px 22px; position:relative; }
+.mh h2{ padding-right:40px; }
   .modal .mh h2{ color:#fff; font-size:1.4rem; } .modal .mh .ml{ color:var(--gold-soft); font-weight:600; font-size:.9rem; margin-top:4px; }
   .modal .mh .jr{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.76rem; color:#CFDBD1; margin-top:6px; }
   .modal .close{ position:absolute; top:14px; right:16px; background:transparent; border:none; color:var(--ivory); font-size:1.5rem; cursor:pointer; }
@@ -986,6 +987,8 @@
     document.body.style.overflow='hidden';
   }
   function closeModal(){ document.getElementById('overlay').style.display='none'; document.body.style.overflow=''; }
+  // Keyboard accessibility: Escape closes the open job modal (QA 29.08.2026).
+  document.addEventListener('keydown', function(e){ if((e.key==='Escape'||e.key==='Esc') && document.getElementById('overlay').style.display==='block'){ closeModal(); } });
   function resetF(){ document.getElementById('fStatus').value='open'; document.getElementById('fLoc').value=''; document.getElementById('fInd').value=''; document.getElementById('fPeriod').value=''; document.getElementById('fKey').value=''; pageReset(); }
 
   var T={

@@ -72,6 +72,8 @@
   .tag.st{ background:#E7F0E9; color:#1E4636; }
   .tag.status{ background:rgba(185,138,52,.16); color:#7A5A1E; }
   .card h3{ color:var(--green); font-size:1.2rem; margin:2px 0 3px; }
+  .card h3 a{ color:inherit; text-decoration:none; }
+  .card h3 a:hover{ text-decoration:underline; }
   .card .loc{ color:var(--gold); font-weight:600; font-size:.9rem; }
   .card .sal{ color:var(--ink); font-weight:600; font-size:.94rem; margin:6px 0 2px; }
   .card .meta{ color:var(--muted); font-size:.86rem; margin:2px 0; }
@@ -817,6 +819,8 @@
   ];
 
   var curLang='en';
+  // Query string minus the per-ad params \u2014 restored to the address bar when the modal closes.
+  var BASE_QS=(function(){ try{ var p=new URLSearchParams(location.search); p.delete('job'); p.delete('lang'); p.delete('cb'); var s=p.toString(); return s?('?'+s):''; }catch(e){ return ''; } })();
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
   function monthKey(iso){ var d=postedDate(iso); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
@@ -847,7 +851,7 @@
     return '<div class="card">'+
       '<span class="jobref">'+j.ref+'</span>'+
       '<div class="tags"><span class="tag ind">'+esc(j.ind)+'</span><span class="tag st">'+j.state+'</span><span class="tag status">'+stLbl+'</span></div>'+
-      '<h3>'+esc(j.title)+'</h3><div class="loc">'+esc(j.loc)+'</div>'+
+      '<h3><a href="/jobs/?job='+encodeURIComponent(j.ref)+'" onclick="openModal('+idx+');return false;">'+esc(j.title)+'</a></h3><div class="loc">'+esc(j.loc)+'</div>'+
       '<div class="sal">'+esc(j.sal)+'</div>'+
       '<div class="meta">'+esc(j.type)+'</div>'+
       '<div class="dates">'+dateLine+'</div>'+
@@ -933,6 +937,7 @@
 
   function openModal(i){
     var j=JOBS[i];
+    curShareRef=j.ref;
     document.getElementById('mTitle').textContent=j.title;
     document.getElementById('mMeta').textContent=j.type+' · '+j.loc;
     document.getElementById('mJr').textContent='Ref '+j.ref;
@@ -973,11 +978,12 @@
     var fourWeek = (j.openEnded && isOpen)
       ? '<p style="margin-top:10px;font-size:.85rem;line-height:1.55">Only shortlisted applicants will be contacted. <b>If you have not heard from us within four weeks of applying, your application has not been shortlisted for this role</b> — you will not be left waiting without an answer.</p>'
       : '';
+    var shareLbl=(navigator.share?(L==='en'?'Share this role':'Chia sẻ vị trí này'):(L==='en'?'Copy link to share':'Sao chép liên kết'));
     var html=bodyCore+
       '<h4>'+t.how+'</h4>'+(j.howLead&&isOpen?'<p>'+esc(j.howLead)+'</p>':'')+'<p>'+how+'</p>'+fourWeek+
       '<div style="margin-top:16px">'+(isOpen
         ? ('<a class="btn btn-gold" href="/apply?ref='+j.ref+'&role='+encodeURIComponent(j.title)+'">'+(L==='en'?'Apply for this role':'Ứng tuyển vị trí này')+'</a>')
-        : ('<a class="btn btn-gold" href="/apply">'+(L==='en'?'Register your interest':'Đăng ký quan tâm')+'</a>'))+'</div>'+
+        : ('<a class="btn btn-gold" href="/apply">'+(L==='en'?'Register your interest':'Đăng ký quan tâm')+'</a>'))+' <button class="btn btn-out" id="shareBtn" type="button" onclick="shareJob()">'+shareLbl+'</button></div>'+
       '<p class="fineprint">Ref '+j.ref+' · '+(L==='en'?'Advertised by TalentGate, a recruitment agency.':'Đăng bởi TalentGate, công ty tuyển dụng.')+'<br>'+(L==='en'?'Advertised ':'Đăng ngày ')+auDate(pD)+'. '+
       (j.openEnded
         ? (L==='en'?'Applications close when the position is filled.':'Đơn đóng khi vị trí đã tuyển được người.')
@@ -985,8 +991,20 @@
     document.getElementById('mBody').innerHTML=html;
     document.getElementById('overlay').style.display='block';
     document.body.style.overflow='hidden';
+    // Shareable deep link: reflect the open ad in the address bar (boot parser below re-opens it).
+    try{ history.replaceState(null,'','/jobs/?job='+encodeURIComponent(j.ref)+(curLang==='vi'?'&lang=vi':'')); }catch(e){}
   }
-  function closeModal(){ document.getElementById('overlay').style.display='none'; document.body.style.overflow=''; }
+  var curShareRef='';
+  function shareJob(){
+    var url=location.origin+'/jobs/?job='+encodeURIComponent(curShareRef)+(curLang==='vi'?'&lang=vi':'');
+    var btn=document.getElementById('shareBtn');
+    if(navigator.share){ navigator.share({ title:(document.getElementById('mTitle').textContent||'TalentGate')+' \u2014 TalentGate', url:url }).catch(function(){}); return; }
+    var fallback=function(){ window.prompt(curLang==='en'?'Copy this link:':'Sao ch\u00e9p li\u00ean k\u1ebft n\u00e0y:', url); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ if(btn){ btn.textContent=(curLang==='en'?'Link copied':'\u0110\u00e3 sao ch\u00e9p li\u00ean k\u1ebft'); setTimeout(function(){ btn.textContent=(curLang==='en'?'Copy link to share':'Sao ch\u00e9p li\u00ean k\u1ebft'); },2000); } }, fallback);
+    } else { fallback(); }
+  }
+  function closeModal(){ document.getElementById('overlay').style.display='none'; document.body.style.overflow=''; try{ history.replaceState(null,'','/jobs/'+BASE_QS); }catch(e){} }
   // Keyboard accessibility: Escape closes the open job modal (QA 29.08.2026).
   document.addEventListener('keydown', function(e){ if((e.key==='Escape'||e.key==='Esc') && document.getElementById('overlay').style.display==='block'){ closeModal(); } });
   function resetF(){ document.getElementById('fStatus').value='open'; document.getElementById('fLoc').value=''; document.getElementById('fInd').value=''; document.getElementById('fPeriod').value=''; document.getElementById('fKey').value=''; pageReset(); }
@@ -1014,6 +1032,13 @@
   (function(){ var v=new URLSearchParams(location.search).get('view'); if(v==='closed'||v==='all'){ document.getElementById('fStatus').value=v; } })();
   populatePeriods();
   render();
+  // Deep links: /jobs/?job=TGA-JO.26.0114 opens that ad directly; &lang=vi opens it in Vietnamese.
+  (function(){
+    var q=new URLSearchParams(location.search);
+    if(q.get('lang')==='vi' && curLang!=='vi'){ setLang('vi'); }
+    var ref=(q.get('job')||'').trim(); if(!ref) return;
+    for(var i=0;i<JOBS.length;i++){ if(String(JOBS[i].ref).toLowerCase()===ref.toLowerCase()){ openModal(i); return; } }
+  })();
 </script>
 </body>
 </html>

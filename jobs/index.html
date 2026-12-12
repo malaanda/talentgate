@@ -65,21 +65,22 @@
   .cards{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   @media(max-width:720px){ .cards{ grid-template-columns:1fr; } }
   .card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px 16px; display:flex; flex-direction:column; }
-  .jobref{ align-self:flex-start; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.76rem; font-weight:600; color:var(--green); background:rgba(184,138,52,.16); border:1px solid var(--line); border-radius:8px; padding:3px 9px; margin-bottom:9px; }
-  .card .tags{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  .jobref{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.72rem; color:var(--muted); }
+  .card .cfoot{ color:var(--muted); font-size:.74rem; margin-top:12px; }
+  .card .tags{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
   .tag{ font-size:.7rem; font-weight:600; padding:3px 9px; border-radius:999px; letter-spacing:.03em; }
   .tag.ind{ background:var(--ivory2); color:var(--green); border:1px solid var(--line); }
   .tag.st{ background:#E7F0E9; color:#1E4636; }
   .tag.status{ background:rgba(185,138,52,.16); color:#7A5A1E; }
-  .card h3{ color:var(--green); font-size:1.2rem; margin:2px 0 3px; }
+  .card h3{ color:var(--green); font-size:1.25rem; margin:0 0 4px; }
   .card h3 a{ color:inherit; text-decoration:none; }
   .card h3 a:hover{ text-decoration:underline; }
   .card .loc{ color:var(--gold); font-weight:600; font-size:.9rem; }
-  .card .sal{ color:var(--ink); font-weight:600; font-size:.94rem; margin:6px 0 2px; }
+  .card .sal{ color:var(--ink); font-weight:600; font-size:.94rem; margin:8px 0 2px; }
   .card .meta{ color:var(--muted); font-size:.86rem; margin:2px 0; }
-  .card .dates{ color:var(--muted); font-size:.8rem; margin-top:7px; padding-top:7px; border-top:1px dashed var(--line); }
+  .card .dates{ color:var(--muted); font-size:.8rem; margin-top:10px; padding-top:9px; border-top:1px dashed var(--line); }
   .card .byline{ color:var(--muted); font-size:.74rem; margin-top:6px; }
-  .card .row{ display:flex; gap:10px; margin-top:12px; }
+  .card .row{ display:flex; gap:10px; margin-top:auto; padding-top:14px; }
   .btn{ display:inline-block; border:none; border-radius:999px; font-family:var(--body); font-weight:600; font-size:.9rem; cursor:pointer; text-decoration:none; text-align:center; }
   .btn-gold{ background:#E7C97A; border:1.5px solid #143027; color:#143027; padding:8.5px 16.5px; }
   .btn-out{ background:transparent; border:1.5px solid var(--gold); color:var(--green); padding:9px 16px; }
@@ -95,7 +96,17 @@
   .register h3{ color:#fff; font-size:1.3rem; } .register p{ color:#CFDBD1; margin:8px 0 16px; }
 
   .overlay{ display:none; position:fixed; inset:0; background:rgba(15,36,28,.62); z-index:60; padding:20px; overflow:auto; }
-  .modal{ background:var(--ivory); max-width:640px; margin:24px auto; border-radius:16px; border:1px solid var(--line); padding:0; overflow:hidden; }
+  .modal{ background:var(--ivory); max-width:640px; margin:24px auto; border-radius:16px; border:1px solid var(--line); padding:0; overflow:hidden; overflow:clip; }
+  .modal .mpay{ color:#fff; font-weight:600; font-size:1rem; margin-top:10px; line-height:1.45; }
+  .modal .mact{ position:sticky; bottom:-20px; z-index:3; display:flex; flex-wrap:wrap; align-items:center; gap:12px 14px; margin:20px -22px 0; padding:14px 22px; background:var(--ivory); border-top:1px solid var(--line); box-shadow:0 -8px 18px rgba(20,48,39,.06); }
+  @media(max-width:640px){
+    .overlay{ padding:0; background:var(--ivory); }
+    .modal{ margin:0; max-width:none; min-height:100%; border:none; border-radius:0; }
+    .modal .close{ top:8px; right:8px; width:44px; height:44px; font-size:1.9rem; line-height:1; }
+    .modal .mh{ padding:20px 20px 20px; }
+    .modal .mb{ padding:18px 20px; }
+    .modal .mact{ bottom:0; margin:20px -20px 0; padding:12px 20px calc(12px + env(safe-area-inset-bottom)); }
+  }
   .modal .mh{ background:var(--green); color:var(--ivory); padding:20px 22px; position:relative; }
 .mh h2{ padding-right:40px; }
   .modal .mh h2{ color:#fff; font-size:1.4rem; } .modal .mh .ml{ color:var(--gold-soft); font-weight:600; font-size:.9rem; margin-top:4px; }
@@ -179,6 +190,7 @@
       <button class="close" onclick="closeModal()" aria-label="Close">&times;</button>
       <h2 id="mTitle"></h2>
       <div class="ml" id="mMeta"></div>
+      <div class="mpay" id="mPay"></div>
       <div class="jr" id="mJr"></div>
     </div>
     <div class="mb" id="mBody"></div>
@@ -834,7 +846,7 @@
   }
   function cardHTML(j){
     var idx=JOBS.indexOf(j);
-    var stLbl = curLang==='en'?j.status:(j.status==='Advertising'?'Đang tuyển':(String(j.status||'').toLowerCase()==='closed'?'Đã đóng':'Đang xét'));
+    var stLbl = curLang==='en'?(j.status==='Advertising'?'Hiring now':j.status):(j.status==='Advertising'?'Đang tuyển':(String(j.status||'').toLowerCase()==='closed'?'Đã đóng':'Đang xét'));
     var apply = curLang==='en'?'Apply':'Ứng tuyển';
     var view = curLang==='en'?'View details':'Xem chi tiết';
     var pIso=j.posted||todayISO(); var pD=postedDate(pIso); var cD=closeDate(pIso); var dl=daysLeft(cD); var open=adOpen(j);
@@ -849,16 +861,15 @@
         : 'Đăng '+auDate(pD)+' · '+(open ? ('Đóng '+auDate(cD)+' · còn '+dl+' ngày') : ('Đã đóng '+auDate(cD)+'. Vị trí hiện tại: talentgate.com.au'));
     }
     return '<div class="card">'+
-      '<span class="jobref">'+j.ref+'</span>'+
-      '<div class="tags"><span class="tag ind">'+esc(j.ind)+'</span><span class="tag st">'+j.state+'</span><span class="tag status">'+stLbl+'</span></div>'+
+      '<div class="tags"><span class="tag status">'+stLbl+'</span><span class="tag ind">'+esc(j.ind)+'</span></div>'+
       '<h3><a href="/jobs/?job='+encodeURIComponent(j.ref)+'" onclick="openModal('+idx+');return false;">'+esc(j.title)+'</a></h3><div class="loc">'+esc(j.loc)+'</div>'+
       '<div class="sal">'+esc(j.sal)+'</div>'+
       '<div class="meta">'+esc(j.type)+'</div>'+
       '<div class="dates">'+dateLine+'</div>'+
-      '<div class="byline">'+(curLang==='en'?'Advertised by TalentGate':'Đăng bởi TalentGate')+'</div>'+
       '<div class="row"><button class="btn btn-out" onclick="openModal('+idx+')">'+view+'</button>'+
       (open ? ('<a class="btn btn-gold" href="/apply?ref='+j.ref+'&role='+encodeURIComponent(j.title)+srcQ()+'">'+apply+'</a>')
             : ('<span class="btn btn-dis">'+(curLang==='en'?'Applications closed':'Đã đóng đơn')+'</span>'))+'</div>'+
+      '<div class="cfoot"><span class="jobref">'+j.ref+'</span> · '+(curLang==='en'?'Advertised by TalentGate':'Đăng bởi TalentGate')+'</div>'+
     '</div>';
   }
   var PER_PAGE=10, curPage=1;
@@ -913,19 +924,9 @@
     document.getElementById('count').textContent =
       list.length + noun +
       (pages>1 ? (curLang==='en' ? ' · showing '+(start+1)+'–'+(start+slice.length) : ' · hiển thị '+(start+1)+'–'+(start+slice.length)) : '');
-    // Group the visible page by location; the heading shows the town's TOTAL across all pages.
-    var html='', lastLoc=null, buf=[];
-    function flush(){ if(buf.length){ html+='<div class="cards">'+buf.join('')+'</div>'; buf=[]; } }
-    slice.forEach(function(j){
-      if(j.loc!==lastLoc){
-        flush();
-        var total=list.filter(function(x){ return x.loc===j.loc; }).length;
-        html += '<div class="mhead">'+esc(j.loc)+' <span class="c">· '+total+' '+(curLang==='en'?(total===1?'role':'roles'):'vị trí')+' · '+(curLang==='en'?'newest posted ':'đăng mới nhất ')+auDate(postedDate(latest[j.loc||'']))+'</span></div>';
-        lastLoc=j.loc;
-      }
-      buf.push(cardHTML(j));
-    });
-    flush();
+    // One continuous grid, freshest location first (sort above). Each card shows its own
+    // location, so no per-town headings: rows fill evenly instead of leaving half-empty gaps.
+    var html='<div class="cards">'+slice.map(cardHTML).join('')+'</div>';
     if(pages>1){
       html += '<div class="pager">'+
         '<button class="pg" onclick="goPage('+(curPage-1)+')"'+(curPage===1?' disabled':'')+'>&lsaquo; '+(curLang==='en'?'Prev':'Trước')+'</button>';
@@ -939,7 +940,8 @@
     var j=JOBS[i];
     curShareRef=j.ref;
     document.getElementById('mTitle').textContent=j.title;
-    document.getElementById('mMeta').textContent=j.type+' · '+j.loc;
+    document.getElementById('mMeta').textContent=j.loc+' · '+j.type;
+    document.getElementById('mPay').textContent=j.sal;
     document.getElementById('mJr').textContent='Ref '+j.ref;
     var L=curLang;
     var pIso=j.posted||todayISO(); var pD=postedDate(pIso); var cD=closeDate(pIso);
@@ -981,7 +983,7 @@
     var shareLbl=(navigator.share?(L==='en'?'Share this role':'Chia sẻ vị trí này'):(L==='en'?'Copy link to share':'Sao chép liên kết'));
     var html=bodyCore+
       '<h4>'+t.how+'</h4>'+(j.howLead&&isOpen?'<p>'+esc(j.howLead)+'</p>':'')+'<p>'+how+'</p>'+fourWeek+
-      '<div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px">'+(isOpen
+      '<div class="mact">'+(isOpen
         ? ('<a class="btn btn-gold" href="/apply?ref='+j.ref+'&role='+encodeURIComponent(j.title)+srcQ()+'">'+(L==='en'?'Apply for this role':'Ứng tuyển vị trí này')+'</a>')
         : ('<a class="btn btn-gold" href="/apply'+srcQ(true)+'">'+(L==='en'?'Register your interest':'Đăng ký quan tâm')+'</a>'))+' <button class="btn btn-out" id="shareBtn" type="button" onclick="shareJob()">'+shareLbl+'</button></div>'+
       '<p class="fineprint">Ref '+j.ref+' · '+(L==='en'?'Advertised by TalentGate, a recruitment agency.':'Đăng bởi TalentGate, công ty tuyển dụng.')+'<br>'+(L==='en'?'Advertised ':'Đăng ngày ')+auDate(pD)+'. '+

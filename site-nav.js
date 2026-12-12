@@ -35,7 +35,11 @@
     '.tgnav .tgn-links .tgn-lang{margin:14px 26px 4px;align-self:flex-start}' +
     '.tgnav .tgn-links .tgn-cta{margin:10px 26px 2px;text-align:center;padding:14px 26px;border-bottom:0}}' +
     '@media(prefers-reduced-motion:reduce){.tgnav .tgn-burger span{transition:none}}';
+  // Press animation on every button: shrinks while pressed, springs back on release.
+  css += '.btn,a.btn,button.btn,.langbtn,.reset,.pager .pg,.tgnav .tgn-cta,.tgnav button,button[type=submit]{transition:transform .26s cubic-bezier(.34,1.56,.64,1),box-shadow .15s ease,background-color .15s ease,color .15s ease;-webkit-tap-highlight-color:transparent}.btn:active,a.btn:active,button.btn:active,.langbtn:active,.reset:active,.pager .pg:active,.tgnav .tgn-cta:active,.tgnav button:active,button[type=submit]:active{transform:scale(.94) !important;transition-duration:.08s}@media (prefers-reduced-motion:reduce){.btn,a.btn,button.btn,.langbtn,.reset,.pager .pg,.tgnav .tgn-cta,.tgnav button,button[type=submit]{transition:none}.btn:active,a.btn:active,button.btn:active,.langbtn:active,.reset:active,.pager .pg:active,.tgnav .tgn-cta:active,.tgnav button:active,button[type=submit]:active{transform:none !important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  document.addEventListener('touchstart', function(){}, {passive:true}); // lets iPhone Safari show :active
+
 
   var here = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') || '/';
   function a(l, cls) {

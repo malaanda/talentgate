@@ -32,6 +32,8 @@
   a.line:hover{ border-color:var(--gold-bright); color:var(--gold-bright); }
   .foot{ margin-top:40px; color:#9FB2A5; font-size:.8rem; }
   .foot i{ font-family:var(--display); color:var(--gold); }
+  /* Press animation: shrink while pressed, spring back on release */
+  .btn,a.btn,button.btn,.langbtn,.reset,.pager .pg,.tgnav .tgn-cta,.tgnav button,button[type=submit]{transition:transform .26s cubic-bezier(.34,1.56,.64,1),box-shadow .15s ease,background-color .15s ease,color .15s ease;-webkit-tap-highlight-color:transparent}.btn:active,a.btn:active,button.btn:active,.langbtn:active,.reset:active,.pager .pg:active,.tgnav .tgn-cta:active,.tgnav button:active,button[type=submit]:active{transform:scale(.94) !important;transition-duration:.08s}@media (prefers-reduced-motion:reduce){.btn,a.btn,button.btn,.langbtn,.reset,.pager .pg,.tgnav .tgn-cta,.tgnav button,button[type=submit]{transition:none}.btn:active,a.btn:active,button.btn:active,.langbtn:active,.reset:active,.pager .pg:active,.tgnav .tgn-cta:active,.tgnav button:active,button[type=submit]:active{transform:none !important}}
 </style>
 </head>
 <body>
@@ -46,5 +48,6 @@
     </div>
     <div class="foot">Talent Gate Australia Pty Ltd<br><i>Win for the worker · Win for the employer · Win for Australia</i></div>
   </div>
+<script>document.addEventListener('touchstart',function(){},{passive:true});</script>
 </body>
 </html>

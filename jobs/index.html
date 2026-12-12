@@ -81,7 +81,7 @@
   .card .byline{ color:var(--muted); font-size:.74rem; margin-top:6px; }
   .card .row{ display:flex; gap:10px; margin-top:12px; }
   .btn{ display:inline-block; border:none; border-radius:999px; font-family:var(--body); font-weight:600; font-size:.9rem; cursor:pointer; text-decoration:none; text-align:center; }
-  .btn-gold{ background:linear-gradient(135deg,var(--gold-soft),var(--gold)); color:#2a2008; padding:10px 18px; }
+  .btn-gold{ background:#E7C97A; border:1.5px solid #143027; color:#143027; padding:8.5px 16.5px; }
   .btn-out{ background:transparent; border:1.5px solid var(--gold); color:var(--green); padding:9px 16px; }
   .btn-dis{ background:var(--ivory2); border:1.5px solid var(--line); color:var(--muted); padding:10px 18px; cursor:not-allowed; }
   .empty{ background:#fff; border:1px dashed var(--line); border-radius:12px; padding:26px; text-align:center; color:var(--muted); }
@@ -815,6 +815,12 @@
   var curLang='en';
   // Query string minus the per-ad params \u2014 restored to the address bar when the modal closes.
   var BASE_QS=(function(){ try{ var p=new URLSearchParams(location.search); p.delete('job'); p.delete('lang'); p.delete('cb'); var s=p.toString(); return s?('?'+s):''; }catch(e){ return ''; } })();
+  // Where the visitor came from (e.g. ?src=FB from a Facebook post). Kept for this visit so it rides
+  // along on every Apply link and lands in the Jotform 'Source' field. Letters/digits/-/_ only, max 20.
+  var SRC=(function(){ try{ var v=(new URLSearchParams(location.search).get('src')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);
+    if(v){ sessionStorage.setItem('tg_src',v); } else { v=(sessionStorage.getItem('tg_src')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20); } return v; }catch(e){ return ''; } })();
+  function srcQ(first){ return SRC ? ((first?'?':'&')+'src='+encodeURIComponent(SRC)) : ''; }
+  function tagApplyLinks(){ if(!SRC) return; document.querySelectorAll('a[href="/apply"]').forEach(function(a){ a.setAttribute('href','/apply'+srcQ(true)); }); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
   function monthKey(iso){ var d=postedDate(iso); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
@@ -851,7 +857,7 @@
       '<div class="dates">'+dateLine+'</div>'+
       '<div class="byline">'+(curLang==='en'?'Advertised by TalentGate':'Đăng bởi TalentGate')+'</div>'+
       '<div class="row"><button class="btn btn-out" onclick="openModal('+idx+')">'+view+'</button>'+
-      (open ? ('<a class="btn btn-gold" href="/apply?ref='+j.ref+'&role='+encodeURIComponent(j.title)+'">'+apply+'</a>')
+      (open ? ('<a class="btn btn-gold" href="/apply?ref='+j.ref+'&role='+encodeURIComponent(j.title)+srcQ()+'">'+apply+'</a>')
             : ('<span class="btn btn-dis">'+(curLang==='en'?'Applications closed':'Đã đóng đơn')+'</span>'))+'</div>'+
     '</div>';
   }
@@ -975,9 +981,9 @@
     var shareLbl=(navigator.share?(L==='en'?'Share this role':'Chia sẻ vị trí này'):(L==='en'?'Copy link to share':'Sao chép liên kết'));
     var html=bodyCore+
       '<h4>'+t.how+'</h4>'+(j.howLead&&isOpen?'<p>'+esc(j.howLead)+'</p>':'')+'<p>'+how+'</p>'+fourWeek+
-      '<div style="margin-top:16px">'+(isOpen
-        ? ('<a class="btn btn-gold" href="/apply?ref='+j.ref+'&role='+encodeURIComponent(j.title)+'">'+(L==='en'?'Apply for this role':'Ứng tuyển vị trí này')+'</a>')
-        : ('<a class="btn btn-gold" href="/apply">'+(L==='en'?'Register your interest':'Đăng ký quan tâm')+'</a>'))+' <button class="btn btn-out" id="shareBtn" type="button" onclick="shareJob()">'+shareLbl+'</button></div>'+
+      '<div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px">'+(isOpen
+        ? ('<a class="btn btn-gold" href="/apply?ref='+j.ref+'&role='+encodeURIComponent(j.title)+srcQ()+'">'+(L==='en'?'Apply for this role':'Ứng tuyển vị trí này')+'</a>')
+        : ('<a class="btn btn-gold" href="/apply'+srcQ(true)+'">'+(L==='en'?'Register your interest':'Đăng ký quan tâm')+'</a>'))+' <button class="btn btn-out" id="shareBtn" type="button" onclick="shareJob()">'+shareLbl+'</button></div>'+
       '<p class="fineprint">Ref '+j.ref+' · '+(L==='en'?'Advertised by TalentGate, a recruitment agency.':'Đăng bởi TalentGate, công ty tuyển dụng.')+'<br>'+(L==='en'?'Advertised ':'Đăng ngày ')+auDate(pD)+'. '+
       (j.openEnded
         ? (L==='en'?'Applications close when the position is filled.':'Đơn đóng khi vị trí đã tuyển được người.')
@@ -1026,6 +1032,7 @@
   (function(){ var v=new URLSearchParams(location.search).get('view'); if(v==='closed'||v==='all'){ document.getElementById('fStatus').value=v; } })();
   populatePeriods();
   render();
+  tagApplyLinks();
   // Deep links: /jobs/?job=TGA-JO.26.0114 opens that ad directly; &lang=vi opens it in Vietnamese.
   (function(){
     var q=new URLSearchParams(location.search);

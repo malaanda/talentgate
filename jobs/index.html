@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Current Opportunities — TalentGate</title>
-<meta name="description" content="Current job opportunities with genuine Australian employers — horticulture, hospitality, construction, healthcare, mining and more. New roles added every month.">
+<title>Current Opportunities | TalentGate</title>
+<meta name="description" content="Current job opportunities with genuine Australian employers in horticulture, hospitality, construction, healthcare, mining and more. New roles added every month.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TalentGate">
-<meta property="og:title" content="Jobs — TalentGate">
+<meta property="og:title" content="Jobs | TalentGate">
 <meta property="og:description" content="Current roles across regional and metropolitan Australia. Genuine jobs, honest terms, long-term support.">
 <meta property="og:url" content="https://talentgate.com.au/jobs">
 <meta property="og:image" content="https://talentgate.com.au/og-image.png">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_AU">
 <meta property="og:locale:alternate" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jobs — TalentGate">
+<meta name="twitter:title" content="Jobs | TalentGate">
 <meta name="twitter:description" content="Current roles across regional and metropolitan Australia. Genuine jobs, honest terms, long-term support.">
 <meta name="twitter:image" content="https://talentgate.com.au/og-image.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23143027'/%3E%3Cg stroke='%23E7C97A' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='12' y1='19' x2='52' y2='19'/%3E%3Cline x1='15' y1='27' x2='49' y2='27'/%3E%3Cline x1='21' y1='21' x2='21' y2='48'/%3E%3Cline x1='43' y1='21' x2='43' y2='48'/%3E%3C/g%3E%3C/svg%3E">
@@ -129,7 +129,7 @@
       <div class="f"><label data-i18n="f_status">Status</label>
         <select id="fStatus" onchange="pageReset()">
           <option value="open" data-i18n="st_open">Open roles</option>
-          <option value="closed" data-i18n="st_closed">Closed — ad record</option>
+          <option value="closed" data-i18n="st_closed">Closed (ad record)</option>
           <option value="all" data-i18n="st_all">All</option>
         </select></div>
       <div class="f"><label data-i18n="f_per">Posted month</label>
@@ -166,7 +166,7 @@
     <div class="register">
       <h3 data-i18n="reg_h">Don&rsquo;t see a role for you?</h3>
       <p data-i18n="reg_p">Register your details and we&rsquo;ll contact you when a suitable position opens.</p>
-      <a href="/apply" class="btn btn-gold" data-i18n="reg_cta">Register &mdash; general application</a>
+      <a href="/apply" class="btn btn-gold" data-i18n="reg_cta">Register: general application</a>
       <p style="color:#9FB0A4;font-size:.8rem;margin:16px 0 0" data-i18n="reg_notice">Roles listed on this site are applied for here, and only while the role is open. Roles advertised elsewhere carry their own application instructions. We do not accept applications through third-party job sites.</p>
     </div>
 
@@ -187,7 +187,7 @@
 
 <footer>
   <div class="wrap">
-    <p><b>TalentGate</b> &mdash; Talent Gate Australia Pty Ltd. Recruitment, workforce solutions, relocation and settlement support services.</p>
+    <p><b>TalentGate</b> (Talent Gate Australia Pty Ltd). Recruitment, workforce solutions, relocation and settlement support services.</p>
     <p class="tag2">The gateway for Australia&rsquo;s workforce solutions.</p>
     <p>&copy; <span id="yr"></span> TalentGate. All rights reserved. &middot; <a href="/" data-i18n="home">Back to home</a> &middot; <a href="/privacy">Privacy</a></p>
   </div>
@@ -841,11 +841,11 @@
     var dateLine;
     if(j.openEnded){
       dateLine = (curLang==='en')
-        ? 'Posted '+auDate(pD)+' · '+(open ? 'Applications close when the position is filled' : 'Position filled — applications closed')
-        : 'Đăng '+auDate(pD)+' · '+(open ? 'Đơn đóng khi vị trí đã tuyển được người' : 'Đã tuyển được người — đóng đơn');
+        ? 'Posted '+auDate(pD)+' · '+(open ? 'Applications close when the position is filled' : 'Position filled, applications closed')
+        : 'Đăng '+auDate(pD)+' · '+(open ? 'Đơn đóng khi vị trí đã tuyển được người' : 'Đã tuyển được người, đóng đơn');
     } else {
       dateLine = (curLang==='en')
-        ? 'Posted '+auDate(pD)+' · '+(open ? ('Closes '+auDate(cD)+' · '+dl+' day'+(dl===1?'':'s')+' left') : ('Ad window complete — closed '+auDate(cD)+'. Current roles: talentgate.com.au'))
+        ? 'Posted '+auDate(pD)+' · '+(open ? ('Closes '+auDate(cD)+' · '+dl+' day'+(dl===1?'':'s')+' left') : ('Ad window complete. Closed '+auDate(cD)+'. Current roles: talentgate.com.au'))
         : 'Đăng '+auDate(pD)+' · '+(open ? ('Đóng '+auDate(cD)+' · còn '+dl+' ngày') : ('Đã đóng '+auDate(cD)+'. Vị trí hiện tại: talentgate.com.au'));
     }
     return '<div class="card">'+
@@ -953,8 +953,8 @@
       : (L==='en' ? 'Applications close '+auDate(cD)+'.' : 'Đơn đóng ngày '+auDate(cD)+'.');
     var how = isOpen
       ? (L==='en'
-        ? 'Apply through TalentGate using the button below — you’ll complete a short registration first. '+closesTxt
-        : 'Ứng tuyển qua TalentGate bằng nút bên dưới — bạn cần hoàn tất đăng ký ngắn trước. '+closesTxt)
+        ? 'Apply through TalentGate using the button below. You’ll complete a short registration first. '+closesTxt
+        : 'Ứng tuyển qua TalentGate bằng nút bên dưới. Bạn cần hoàn tất đăng ký ngắn trước. '+closesTxt)
       : (L==='en'
         ? 'Applications for this role have closed. You’re welcome to register your interest and we’ll contact you when a suitable role opens.'
         : 'Vị trí này đã đóng đơn. Bạn có thể đăng ký quan tâm và chúng tôi sẽ liên hệ khi có vị trí phù hợp.');
@@ -972,11 +972,11 @@
       bodyCore='<h4>'+t.about+'</h4><p>'+esc(lead)+'</p>'+
         '<h4>'+t.resp+'</h4><ul>'+j.resp.filter(function(r){return (r||'').trim();}).map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'<li>Follow WHS requirements and use personal protective equipment</li></ul>'+
         (function(){var yb=j.you.filter(function(r){return (r||'').trim();});return yb.length?'<h4>'+t.you+'</h4><ul>'+yb.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>':'';})()+
-        '<h4>'+t.rem+'</h4><p><b>'+esc(j.sal)+'</b> — '+esc(j.hours)+' '+(L==='en'?'Paid per the applicable Award; commensurate with skills and experience.':'Trả theo Award áp dụng; tương xứng với kỹ năng và kinh nghiệm.')+'</p>';
+        '<h4>'+t.rem+'</h4><p><b>'+esc(j.sal)+'</b>. '+esc(j.hours)+' '+(L==='en'?'Paid per the applicable Award; commensurate with skills and experience.':'Trả theo Award áp dụng; tương xứng với kỹ năng và kinh nghiệm.')+'</p>';
     }
     // Four-week line: REQUIRED on open-ended ads (it is what permits no closing date).
     var fourWeek = (j.openEnded && isOpen)
-      ? '<p style="margin-top:10px;font-size:.85rem;line-height:1.55">Only shortlisted applicants will be contacted. <b>If you have not heard from us within four weeks of applying, your application has not been shortlisted for this role</b> — you will not be left waiting without an answer.</p>'
+      ? '<p style="margin-top:10px;font-size:.85rem;line-height:1.55">Only shortlisted applicants will be contacted. <b>If you have not heard from us within four weeks of applying, your application has not been shortlisted for this role</b>. You will not be left waiting without an answer.</p>'
       : '';
     var shareLbl=(navigator.share?(L==='en'?'Share this role':'Chia sẻ vị trí này'):(L==='en'?'Copy link to share':'Sao chép liên kết'));
     var html=bodyCore+
@@ -998,7 +998,7 @@
   function shareJob(){
     var url=location.origin+'/jobs/?job='+encodeURIComponent(curShareRef)+(curLang==='vi'?'&lang=vi':'');
     var btn=document.getElementById('shareBtn');
-    if(navigator.share){ navigator.share({ title:(document.getElementById('mTitle').textContent||'TalentGate')+' \u2014 TalentGate', url:url }).catch(function(){}); return; }
+    if(navigator.share){ navigator.share({ title:(document.getElementById('mTitle').textContent||'TalentGate')+' | TalentGate', url:url }).catch(function(){}); return; }
     var fallback=function(){ window.prompt(curLang==='en'?'Copy this link:':'Sao ch\u00e9p li\u00ean k\u1ebft n\u00e0y:', url); };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(url).then(function(){ if(btn){ btn.textContent=(curLang==='en'?'Link copied':'\u0110\u00e3 sao ch\u00e9p li\u00ean k\u1ebft'); setTimeout(function(){ btn.textContent=(curLang==='en'?'Copy link to share':'Sao ch\u00e9p li\u00ean k\u1ebft'); },2000); } }, fallback);
@@ -1013,10 +1013,10 @@
     h1:{en:"Current Opportunities",vi:"Cơ hội hiện tại"},
     sub:{en:"Live roles with genuine Australian employers, across the sectors that need people most.",vi:"Các vị trí đang tuyển với nhà tuyển dụng Úc chính thống, trên những ngành cần người nhất."},
     f_loc:{en:"Location",vi:"Địa điểm"}, f_ind:{en:"Industry",vi:"Ngành nghề"}, f_search:{en:"Search role or location",vi:"Tìm vị trí hoặc địa điểm"},
-    f_status:{en:"Status",vi:"Trạng thái"}, st_open:{en:"Open roles",vi:"Đang tuyển"}, st_closed:{en:"Closed — ad record",vi:"Đã đóng — hồ sơ tin đăng"}, st_all:{en:"All",vi:"Tất cả"},
+    f_status:{en:"Status",vi:"Trạng thái"}, st_open:{en:"Open roles",vi:"Đang tuyển"}, st_closed:{en:"Closed (ad record)",vi:"Đã đóng (hồ sơ tin đăng)"}, st_all:{en:"All",vi:"Tất cả"},
     f_per:{en:"Posted month",vi:"Tháng đăng"}, all_per:{en:"All periods",vi:"Tất cả các kỳ"}, freshline:{en:"New opportunities are added every month.",vi:"Cơ hội mới được cập nhật mỗi tháng."},
     all_loc:{en:"All locations",vi:"Tất cả địa điểm"}, all_ind:{en:"All industries",vi:"Tất cả ngành nghề"}, ph_search:{en:"e.g. cold storage, Virginia",vi:"vd. cold storage, Virginia"}, reset:{en:"Reset",vi:"Đặt lại"},
-    reg_h:{en:"Don’t see a role for you?",vi:"Chưa thấy vị trí phù hợp?"}, reg_p:{en:"Register your details and we’ll contact you when a suitable position opens.",vi:"Đăng ký thông tin của bạn và chúng tôi sẽ liên hệ khi có vị trí phù hợp."}, reg_cta:{en:"Register — general application",vi:"Đăng ký — đơn chung"},
+    reg_h:{en:"Don’t see a role for you?",vi:"Chưa thấy vị trí phù hợp?"}, reg_p:{en:"Register your details and we’ll contact you when a suitable position opens.",vi:"Đăng ký thông tin của bạn và chúng tôi sẽ liên hệ khi có vị trí phù hợp."}, reg_cta:{en:"Register: general application",vi:"Đăng ký: đơn chung"},
     reg_notice:{en:"Roles listed on this site are applied for here, and only while the role is open. Roles advertised elsewhere carry their own application instructions. We do not accept applications through third-party job sites.",vi:"Các vị trí đăng trên trang này được ứng tuyển ngay tại đây, và chỉ khi vị trí còn mở. Các vị trí đăng ở nơi khác có hướng dẫn ứng tuyển riêng. Chúng tôi không nhận đơn qua các trang tuyển dụng bên thứ ba."},
     home:{en:"Back to home",vi:"Về trang chủ"}
   };
